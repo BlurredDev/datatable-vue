@@ -1,0 +1,127 @@
+@import '../../variables';
+
+.data-table {
+    border-radius: $border-radius;
+    box-shadow: 0 2px 1px -1px rgba(0, 0, 0, .2), 0 1px 1px 0 rgba(0, 0, 0, .14), 0 1px 3px 0 rgba(0, 0, 0, .12);
+    background: #fff;
+    color: $text-color;
+
+    &__top {
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__search {
+        padding: 8px;
+        border: 1px solid $border-color;
+        border-radius: $border-radius;
+        outline: none;
+
+        &:focus {
+            border-color: $primary-color;
+        }
+    }
+
+    &__container {
+        overflow-x: auto;
+    }
+
+    &__table {
+        width: 100%;
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+
+    &__header {
+        background-color: $header-bg;
+
+        th {
+            height: $header-height;
+            user-select: none;
+            font-size: $header-font-size;
+            color: rgba(0, 0, 0, .6);
+            text-align: left;
+            padding: $cell-padding;
+            border-bottom: 1px solid $border-color;
+            font-weight: 700;
+            white-space: nowrap;
+
+            &.data-table__th--sortable {
+                cursor: pointer;
+                transition: color 0.3s;
+
+                &:hover {
+                    color: $text-color;
+                }
+            }
+
+            &.data-table__th--sorted {
+                color: $text-color;
+
+                .data-table__sort-icon {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    &__sort-icon {
+        font-size: 1rem;
+        margin-left: 4px;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    &__body {
+        tr {
+            height: $row-height;
+            transition: background-color 0.2s;
+
+            &:not(.data-table__tr--empty):hover {
+                background-color: $hover-color;
+            }
+
+            &.data-table__tr--selected {
+                background-color: $selected-color;
+            }
+        }
+
+        td {
+            padding: $cell-padding;
+            border-bottom: 1px solid $border-color;
+            font-size: $font-size;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 16px;
+        height: 56px;
+        border-top: 1px solid $border-color;
+        font-size: $header-font-size;
+        color: rgba(0, 0, 0, .6);
+    }
+
+    &__footer-controls {
+        display: flex;
+        align-items: center;
+        margin: 0 16px;
+
+        button {
+            margin: 0 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+        }
+    }
+}
